@@ -1,46 +1,14 @@
-# Class material, notes, and generated artifacts: never commit
+# Class material and generated files
 data/
 outputs/
 logs/
 
 # Secrets
 .env
-.env.*
-!.env.example
-*.pem
-*.key
 
 # Python
 .venv/
-venv/
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-build/
-dist/
 
-# Local vector store / caches
-chroma/
-.cache/
-
-# Course files wherever they end up
-*.pdf
-*.pptx
-*.ppt
-*.heic
-*.png
-*.jpg
-*.jpeg
-!docs/**/*.png
-!docs/**/*.jpg
-
-# macOS / editors
+# macOS
 .DS_Store
-.idea/
-.vscode/
-
-# Local Claude Code settings
-.claude/settings.local.json
