@@ -5,11 +5,18 @@ Updated after every session.
 ## Now: Stage 1 — Setup
 - [x] Repo, docs drafts (architecture, rag, mcp)
 - [x] Package layout, `.gitignore`
-- [ ] Python environment / `pyproject.toml` (me)
+- [x] Python environment (uv, `pyproject.toml`, `uv.lock`)
 - [ ] Install Ollama, pull answer + embedding model
-- [ ] Pick first class, check instructor's AI policy
+- [x] Test corpus: 3 syllabi in `data/test/fall-2026/<class>/` (gitignored)
+- [ ] Check instructors' AI policies before loading real lecture material
+- [ ] Add `[build-system]` to `pyproject.toml` (hatchling) so `exam_rag` is importable
+- [ ] OK to add `pypdf` + `python-pptx` (waiting on yes)
+- [ ] Decide `data/test/` vs `data/notes/` root name (or make it a config setting)
 
 ## Stage 2 — Ingest and test set
+- [ ] Verify the syllabi have a text layer (blank pages -> needs OCR, stage 5)
+- [ ] Add `term` to chunk metadata (path: `<term>/<class>/<file>`)
+- [ ] Fake fixtures in `tests/fixtures/` (generated, never real course files)
 - [ ] Script prints file, page, first 100 chars per page (PDF, PPTX)
 - [ ] 10 labeled questions with pages, growing to 30–50
 
