@@ -1,22 +1,20 @@
+from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
 
 
-def parse_pdf(path: Path):
-	# 1. Load the PDF
+@dataclass(frozen=True)
+class ParsedPage:
+	page: int  # 1-based, matches what you see in a PDF viewer
+	text: str  # may be empty (e.g. a scanned page with no text layer)
+
+
+def parse_pdf(path: Path) -> Iterator[ParsedPage]:
 	reader = PdfReader(path)
 
-	# 2. Check page count and metadata (optional)
-	print(f"Total pages: {len(reader.pages)}")
-	print(f"Metadata: {reader.metadata}")
+	for page_number, page in enumerate(reader.pages, start=1):
+		text = page.extract_text() or ""
+		yield ParsedPage(page=page_number, text=text)
 
-	# 3. Extract text from all pages
-	full_text = []
-	for page in reader.pages:
-		text = page.extract_text()
-		if text:  # Handles pages that might be blank or image-only
-			full_text.append(text)
-
-	document_content = "\n".join(full_text)
-	print(document_content)
